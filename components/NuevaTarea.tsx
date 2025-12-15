@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import dayjs from 'dayjs'
+import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker'
 
 
 type NuevaTareaProps = {
@@ -11,6 +12,19 @@ export default function NuevaTarea({accionNuevaTarea}:NuevaTareaProps) {
 
     const [textoTarea, setTextoTarea] = useState("")
     const [fechaTarea, setFechaTarea] = useState(dayjs(Date()).format("DD/MM/YYYY"))
+    const [pickerVisible, setPickerVisible] = useState(false)
+    const [fechaSeleccionada, setFechaSeleccionada] = useState(new Date())
+    useEffect(
+      () => setFechaTarea(dayjs(fechaSeleccionada).format("DD/MM/YYYY")),
+      [fechaSeleccionada]
+    )
+
+    function ponerFecha(event:DateTimePickerEvent, date:Date | undefined){
+        if(event.type === "set" && date!=undefined){
+          setFechaSeleccionada(date)
+        }
+        setPickerVisible(false)
+    }
 
   return (
     <View style={styles.contenedor}>
@@ -23,14 +37,25 @@ export default function NuevaTarea({accionNuevaTarea}:NuevaTareaProps) {
         />
       </View>
       <View style={styles.cuadrotexto}>
-        <TextInput 
+        <Pressable style={styles.cuadrotexto} onPress={() => setPickerVisible(true)}>
+          <TextInput 
             value={fechaTarea}
-            onChangeText={setFechaTarea}
+            editable={false}
         />
+        </Pressable>
       </View>
       <Pressable style={styles.boton} onPress={() => accionNuevaTarea(textoTarea, fechaTarea)}>
         <Text style={styles.textoBoton}>Guardar</Text>
       </Pressable>
+      {
+        pickerVisible && (
+          <DateTimePicker 
+            mode={"date"}
+            value={fechaSeleccionada}
+            onChange={ponerFecha}
+          />
+        )
+      }
     </View>
   )
 }
