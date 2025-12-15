@@ -11,15 +11,15 @@ type BotonCircularProps = {
 
 export default function BotonCircular({icono, sizeIcono, sizeBoton, onPress}:BotonCircularProps) {
     const estilo = {
-        width:sizeBoton,
-        height:sizeBoton,
-        borderRadius: sizeBoton/2
+        width:sizeIcono,
+        height:sizeIcono,
+        borderRadius: sizeIcono/2
     }
   return (
     <Pressable style={[styles.boton, estilo]} onPress={onPress}>
         <MaterialIcons 
             name={icono} 
-            size={sizeIcono} 
+            size={sizeBoton} 
             color={"red"} 
             style={styles.texto}
         />

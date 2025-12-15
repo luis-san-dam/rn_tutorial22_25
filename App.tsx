@@ -2,8 +2,9 @@ import { Alert, FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react
 import React, { useEffect, useState } from 'react'
 import { borrarTarea, borrarTodo, consultarTareas, crearTablas, crearTarea } from './database/TareaDAO'
 import { Tarea, Tareas } from './model/Tarea'
-import ItemTarea from './components/itemTarea'
 import BotonCircular from './components/BotonCircular'
+import NuevaTarea from './components/NuevaTarea'
+import ItemTarea from './components/itemTarea'
 
 
 export default function App() {
@@ -101,6 +102,9 @@ export default function App() {
           <Modal animationType={"slide"} transparent={true}>
             <Pressable style={styles.exteriorModal} onPress={() => setModalVisible(false)}/>
             <View style={styles.interiorModal}>
+              <NuevaTarea 
+                accionNuevaTarea={accionNuevaTarea}
+              />
             </View>
           </Modal>
         )

@@ -5,10 +5,10 @@ import BotonCircular from './BotonCircular'
 
 type ItemTareaProps = {
     item:Tarea
-    accionBorrarTarea:(itemTarea:number) => void
+    accionBorrarTarea:(idTarea:number) => void
 }
 
-export default function itemTarea({item, accionBorrarTarea}:ItemTareaProps) {
+export default function ItemTarea({item, accionBorrarTarea}:ItemTareaProps) {
 
 
 
